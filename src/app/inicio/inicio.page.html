@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Inicio & Gestos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-refresher slot="fixed" (ionRefresh)="refrescar($event)">
+    <ion-refresher-content
+      pullingIcon="chevron-down-circle"
+      pullingText="Desliza para recargar"
+      refreshingSpinner="crescent"
+      refreshingText="Actualizando lista...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <ion-card>
+        <div style="overflow: hidden; text-align: center; background: #1e293b;">
+                 <img #pinchImage 
+           src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc2MDAnIGhlaWdodD0nMjIwJyB2aWV3Qm94PScwIDAgNjAwIDIyMCc+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSdnJyB4MT0nMCcgeTE9JzAnIHgyPScxJyB5Mj0nMSc+PHN0b3Agb2Zmc2V0PScwJScgc3RvcC1jb2xvcj0nIzM4ODBmZicvPjxzdG9wIG9mZnNldD0nMTAwJScgc3RvcC1jb2xvcj0nIzUyNjBmZicvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSc2MDAnIGhlaWdodD0nMjIwJyBmaWxsPSd1cmwoI2cpJy8+PGNpcmNsZSBjeD0nMzAwJyBjeT0nMTEwJyByPSc1NScgZmlsbD0ncmdiYSgyNTUsMjU1LDI1NSwwLjIpJy8+PHRleHQgeD0nMzAwJyB5PScxMTgnIGZvbnQtZmFtaWx5PSdzYW5zLXNlcmlmJyBmb250LXNpemU9JzI2JyBmb250LXdlaWdodD0nYm9sZCcgZmlsbD0nd2hpdGUnIHRleHQtYW5jaG9yPSdtaWRkbGUnPlBJTkNIIC8gWk9PTSBERU1PPC90ZXh0Pjwvc3ZnPg==" 
+           alt="Imagen interactiva" 
+           style="transition: transform 0.15s ease-out; width: 100%; height: 180px; object-fit: cover; display: block;" />
+
+    </div>
+    <ion-card-header>
+      <ion-card-subtitle>Gesto 3: Pinch / Zoom</ion-card-subtitle>
+      <ion-card-title>Vista Previa Interactiva</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Pellizca la imagen con dos dedos (o haz doble clic para zoom).
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card #longPressCard color="light" style="user-select: none;">
+    <ion-card-header>
+      <ion-card-subtitle>Gesto 4: Long-Press (800ms)</ion-card-subtitle>
+      <ion-card-title>Mantén presionada esta tarjeta</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      Presiona durante 1 segundo para abrir el menú contextual.
+    </ion-card-content>
+  </ion-card>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Tareas (Desliza a la izquierda para eliminar)</ion-label>
+    </ion-list-header>
+
+    <ion-item-sliding *ngFor="let tarea of tareas">
+      <ion-item>
+        <ion-icon slot="start" name="checkmark-circle-outline" color="primary"></ion-icon>
+        <ion-label>
+          <h2>{{ tarea.titulo }}</h2>
+          <p>{{ tarea.descripcion }}</p>
+        </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-item-option color="danger" (click)="eliminar(tarea.id)">
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-item-option>
+      </ion-item-options>
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button color="success" (click)="agregarRapido()">
+        <ion-icon name="document-text"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
+</ion-content>
