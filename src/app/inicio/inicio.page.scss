@@ -1,0 +1,25 @@
+.offline-banner {
+  background: linear-gradient(135deg, #c62828, #e53935);
+  color: #ffffff;
+  text-align: center;
+  padding: 10px;
+  font-weight: bold;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.online-banner {
+  background: linear-gradient(135deg, #2e7d32, #43a047);
+  color: #ffffff;
+  text-align: center;
+  padding: 10px;
+  font-weight: bold;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
